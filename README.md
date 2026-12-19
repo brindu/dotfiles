@@ -58,7 +58,7 @@ In this order (see `mise bootstrap --help`). Each part skips what already matche
 | Hook | `[bootstrap.hooks.post-packages]` | `initdb` for Postgres (only when the cluster is missing), Redis data dir |
 | Repos | `[bootstrap.repos]` | [TPM](https://github.com/tmux-plugins/tpm) in `~/.tmux/plugins/tpm` |
 | Dotfiles | `[dotfile_groups.*]` | Symlinks for every package |
-| Hook | `[bootstrap.hooks.post-dotfiles]` | Copies `settings.template.json` to `~/.claude/settings.json` and `config.template.toml` to `~/.codex/config.toml`, each only when that file is missing |
+| Hook | `[bootstrap.hooks.post-dotfiles]` | Copies `settings.template.json` to `~/.claude/settings.json` and `config.template.toml` to `~/.codex/config.toml`, each only when that file is missing. Creates an empty `~/.gitconfig` |
 | LaunchAgents | `[bootstrap.macos.launchd.agents.*]` | Postgres and Redis, started now and at each login |
 | Tools | `[tools]` | `mise install` |
 | Hook | `[bootstrap.hooks.post-tools]` | gh extensions: [`gh-stack`](https://github.com/github/gh-stack) (stacked PRs, `gh stack`) |
@@ -240,6 +240,7 @@ The `git` package is the working example:
 | --- | --- | --- |
 | `git/.config/git/config` | Tracked, public | Settings safe to publish + a final `[include] path = ~/.config/git/config.local` |
 | `~/.config/git/config.local` | **Not tracked** (per-machine) | `[user]`, `[github].user`, etc. |
+| `~/.gitconfig` | **Not tracked** (per-machine), created empty by `mise bootstrap` | What tools write with `git config --global` (for example a credential helper from a CLI login). Git writes there when the file exists; without it, the write goes to the tracked file. Git reads it last, so its values win: `git config --list --show-origin` shows them |
 
 Most config formats support some equivalent:
 

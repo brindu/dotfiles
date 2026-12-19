@@ -103,8 +103,9 @@ run = [
 # Codex writes to config.toml (trusted project paths, hook hashes), so each
 # is a copy made one time, not a link into this public repo.
 [bootstrap.hooks.post-dotfiles]
-description = "Seed ~/.claude/settings.json and ~/.codex/config.toml from the templates"
+description = "Seed ~/.claude/settings.json and ~/.codex/config.toml from the templates, create ~/.gitconfig"
 run = [
+  "test -e ~/.gitconfig || touch ~/.gitconfig",
   "test -e ~/.claude/settings.json || cp ~/dotfiles/claude/.claude/settings.template.json ~/.claude/settings.json",
   "test -e ~/.codex/config.toml || { mkdir -p ~/.codex && cp ~/dotfiles/codex/.codex/config.template.toml ~/.codex/config.toml; }",
 ]
