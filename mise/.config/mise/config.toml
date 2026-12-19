@@ -10,11 +10,6 @@ precompiled_flavor = "install_only"
 # source, which would silently link against whatever OpenSSL it finds (e.g. Homebrew's).
 compile = false
 
-[vars]
-# Chrome for Testing (see the tool at the end). The version is in the download URL
-# and in BROWSER_PATH, so "latest" cannot work: bump it here by hand.
-chrome_version = "157.0.8103.78"
-
 [env]
 # Claude Code is installed by mise (below). Stop its built-in updater from
 # dropping a second, native copy into ~/.local/bin. Upgrade with `mise up claude`.
@@ -27,7 +22,7 @@ PGDATA = "{{env.HOME}}/.local/share/postgres/18"
 _.path = ["/opt/homebrew/opt/postgresql@18/bin"]
 # Ferrum/Cuprite (Rails system specs) ignore PATH on macOS: they look only in
 # /Applications. Point them at the mise-installed Chrome for Testing.
-BROWSER_PATH = "{{env.HOME}}/.local/share/mise/installs/http-chrome-for-testing/{{vars.chrome_version}}/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
+BROWSER_PATH = "{{env.HOME}}/.local/share/mise/installs/http-chrome-for-testing/latest/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
 
 [tools]
 # ─── Languages ───────────────────────────────────────────────────
@@ -64,9 +59,11 @@ claude = "latest"
 codex = "latest"
 
 # ─── Browser for system specs (Ferrum/Cuprite) ───────────────────
-# Version pinned in [vars]. mac-arm64 only.
+# mac-arm64 only.
 [tools."http:chrome-for-testing"]
-version = "{{vars.chrome_version}}"
+version = "latest"
+version_list_url = "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json"
+version_json_path = ".channels.Stable.version"
 url = "https://storage.googleapis.com/chrome-for-testing-public/{{version}}/mac-arm64/chrome-mac-arm64.zip"
 bin_path = "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS"
 
