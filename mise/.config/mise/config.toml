@@ -99,11 +99,15 @@ run = [
   "mkdir -p {{env.HOME}}/.local/share/redis",
 ]
 
-# Claude Code writes to settings.json (approved permissions, UI state), so it
+# Claude Code writes to settings.json (approved permissions, UI state) and
+# Codex writes to config.toml (trusted project paths, hook hashes), so each
 # is a copy made one time, not a link into this public repo.
 [bootstrap.hooks.post-dotfiles]
-description = "Seed ~/.claude/settings.json from the template"
-run = "test -e ~/.claude/settings.json || cp ~/dotfiles/claude/.claude/settings.template.json ~/.claude/settings.json"
+description = "Seed ~/.claude/settings.json and ~/.codex/config.toml from the templates"
+run = [
+  "test -e ~/.claude/settings.json || cp ~/dotfiles/claude/.claude/settings.template.json ~/.claude/settings.json",
+  "test -e ~/.codex/config.toml || { mkdir -p ~/.codex && cp ~/dotfiles/codex/.codex/config.template.toml ~/.codex/config.toml; }",
+]
 
 # gh extensions. gh comes from [tools], and a hook does not see [tools]: use
 # `mise exec`. Installs without a GitHub login. Upgrade: `gh extension upgrade --all`.
@@ -147,6 +151,10 @@ stderr_path = "~/Library/Logs/redis.log"
 root = "claude"
 # File by file: tools that install into ~/.claude/skills write real files there.
 exclude = ["settings.template.json", ".DS_Store"]
+
+[dotfile_groups.codex]
+root = "codex"
+exclude = ["config.template.toml", ".DS_Store"]
 
 [dotfile_groups.ghostty]
 root = "ghostty"

@@ -30,7 +30,6 @@ alias gdiff='git -c pager.diff="delta --side-by-side" diff'
 fliptable() { echo "（╯°□°）╯ ┻━┻"; }
 
 # AI assistants
-alias codex='codex --model gpt-6.1-sol -c model_reasoning_effort=high'
 alias c="claude"
 alias cw="claude --worktree"
 alias cc="claude --continue"

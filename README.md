@@ -58,7 +58,7 @@ In this order (see `mise bootstrap --help`). Each part skips what already matche
 | Hook | `[bootstrap.hooks.post-packages]` | `initdb` for Postgres (only when the cluster is missing), Redis data dir |
 | Repos | `[bootstrap.repos]` | [TPM](https://github.com/tmux-plugins/tpm) in `~/.tmux/plugins/tpm` |
 | Dotfiles | `[dotfile_groups.*]` | Symlinks for every package |
-| Hook | `[bootstrap.hooks.post-dotfiles]` | Copies `settings.template.json` to `~/.claude/settings.json` when that file is missing |
+| Hook | `[bootstrap.hooks.post-dotfiles]` | Copies `settings.template.json` to `~/.claude/settings.json` and `config.template.toml` to `~/.codex/config.toml`, each only when that file is missing |
 | LaunchAgents | `[bootstrap.macos.launchd.agents.*]` | Postgres and Redis, started now and at each login |
 | Tools | `[tools]` | `mise install` |
 | Hook | `[bootstrap.hooks.post-tools]` | gh extensions: [`gh-stack`](https://github.com/github/gh-stack) (stacked PRs, `gh stack`) |
@@ -168,6 +168,12 @@ Two rules keep private data out of this public repo:
 Not in the package, by design: `workmux setup` installs the workmux skills (`coordinator`, `merge`, `open-pr`, `rebase`, `worktree`, `workmux`) and its status hooks for Claude Code and Codex (`~/.codex/hooks.json`, plus `[features] hooks = true` in `~/.codex/config.toml`); Claude Code itself manages `skills/synced/`, plugins (from `enabledPlugins` + `extraKnownMarketplaces` in the settings), sessions, history and credentials.
 
 `workmux setup` installs hooks only for the agents it finds, by their config directory. Run it after `codex login`, which creates `~/.codex/`. If you install Codex or log in to it after `workmux setup` has run, run `workmux setup --hooks` again and restart the Codex agents that are running. Without these hooks, Codex status icons do not change in the workmux dashboard or sidebar.
+
+### Codex
+
+The `codex` package holds one file, `config.template.toml`: the default model and the reasoning effort. It is **not linked**. `mise bootstrap` copies it to `~/.codex/config.toml` only when that file is missing.
+
+**`config.toml` is a copy, not a symlink.** Codex writes to it (trusted project paths, hook hashes, UI state). When a setting should reach other machines, add it to `config.template.toml` by hand, without machine paths.
 
 ### Upgrades
 
