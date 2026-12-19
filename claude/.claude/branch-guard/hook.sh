@@ -17,6 +17,8 @@
 # Env vars:
 #   BRANCH_GUARD_DISABLED=1       Disable the hook entirely
 #   BRANCH_GUARD_PROTECTED=main,master   Override protected branch list
+#   BRANCH_GUARD_SCOPE=~/Work:~/other    Directories whose repositories are guarded
+#                                        (default: $HOME/Work; empty = all repositories)
 #   BRANCH_GUARD_LOG=1            Log all checks to stderr
 
 set -euo pipefail
@@ -215,6 +217,30 @@ block() {
   jq -cn --arg r "$msg" '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":$r}}'
   exit 0
 }
+
+# Scope: the guard applies only to repositories below these directories.
+# A linked worktree counts as its main repository.
+SCOPE="${BRANCH_GUARD_SCOPE-$HOME/Work}"
+if [ -n "$SCOPE" ]; then
+  REPO_TOP=$(git rev-parse --show-toplevel 2>/dev/null || echo "")
+  REPO_COMMON=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo "")
+  IN_SCOPE=0
+  IFS=':' read -ra SCOPE_DIRS <<< "$SCOPE"
+  for scope_dir in "${SCOPE_DIRS[@]}"; do
+    [ -d "$scope_dir" ] || continue
+    scope_dir=$(cd "$scope_dir" && pwd -P)
+    for repo_path in "$REPO_TOP" "$REPO_COMMON"; do
+      [ -n "$repo_path" ] || continue
+      case "$repo_path/" in
+        "$scope_dir"/*) IN_SCOPE=1 ;;
+      esac
+    done
+  done
+  if [ "$IN_SCOPE" -eq 0 ]; then
+    log "SKIP: repository is outside the scope ($SCOPE)"
+    exit 0
+  fi
+fi
 
 # Build protected branches list
 PROTECTED=()
