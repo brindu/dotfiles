@@ -4,3 +4,6 @@ cursor-style-blink = false
 
 # Nerd Font: nvim icons and workmux (nerdfont: true) need it. setup.sh installs it.
 font-family = "Hack Nerd Font Mono"
+
+# Send Ctrl+J for a newline in terminal prompts.
+keybind = shift+enter=text:\x0a
