@@ -1,0 +1,12 @@
+# Codex 0.179 ignores the configured model on interactive startup.
+codex() {
+  local arg
+  for arg in "$@"; do
+    case "$arg" in
+      -m*|--model|--model=*|-p*|--profile|--profile=*|--oss|resume|fork|app-server|mcp-server)
+        command codex "$@"
+        return ;;
+    esac
+  done
+  command codex --model gpt-6.3-astra "$@"
+}
