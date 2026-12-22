@@ -9,3 +9,13 @@ sidebar:
   width: 40
   layout: tiles
 
+
+# Swap the worker commands here. Keep type matched to the CLI for prompt delivery.
+agents:
+  worker:
+    type: codex
+    command: codex-worker
+  worker-dev:
+    type: codex
+    command: codex-worker
+    args: ["--dev"]
