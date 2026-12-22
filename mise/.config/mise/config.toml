@@ -54,6 +54,9 @@ heroku = "latest"
 glow = "latest"        # terminal Markdown viewer
 lazygit = "latest"
 
+# ─── Media ──────────────────────────────────────────────────────
+"pipx:spotdl" = "latest" # mise uses uv to install this Python CLI
+
 # ─── AI assistants ───────────────────────────────────────────────
 claude = "latest"
 codex = "latest"
@@ -79,6 +82,7 @@ bin_path = "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS"
 "brew:imagemagick" = "latest"   # mini_magick (Rewardful) runs `magick` from PATH
 "brew:vips" = "latest"          # ruby-vips (Rails 7+ default variant processor); ffi finds /opt/homebrew/lib
 "brew:poppler" = "latest"       # pdfinfo: active_storage_validations PDF checks (Rewardful); pdftoppm: Rails PDF previews
+"brew:ffmpeg" = "latest"        # audio conversion for spotDL
 "brew-cask:ghostty" = { adopt = true }             # ghostty package
 "brew-cask:font-hack-nerd-font" = { adopt = true } # ghostty font; nvim and workmux icons
 

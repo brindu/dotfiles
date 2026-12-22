@@ -63,6 +63,10 @@ In this order (see `mise bootstrap --help`). Each part skips what already matche
 | Tools | `[tools]` | `mise install` |
 | Hook | `[bootstrap.hooks.post-tools]` | gh extensions: [`gh-stack`](https://github.com/github/gh-stack) (stacked PRs, `gh stack`) |
 
+### spotDL
+
+mise uses uv through its `pipx:` backend to install [spotDL](https://github.com/spotDL/spotify-downloader) in an isolated Python environment. Run `spotdl --help` to check the installation and `mise up pipx:spotdl` to update it.
+
 ### Homebrew packages, without Homebrew
 
 mise downloads Homebrew formulae and casks itself and installs them into `/opt/homebrew`. The `brew` program is not installed and not needed. The rule in this repo:
@@ -77,6 +81,7 @@ mise downloads Homebrew formulae and casks itself and installs them into `/opt/h
 | `brew:imagemagick` | `mini_magick` (e.g. `variant_processor = :mini_magick`) runs `magick` from `PATH` |
 | `brew:vips` | `ruby-vips` (Rails 7+ default variant processor): the `ffi` gem finds it in `/opt/homebrew/lib` |
 | `brew:poppler` | `active_storage_validations` (`processable_file` on PDFs) runs `pdfinfo`; the Rails PDF previewer runs `pdftoppm` |
+| `brew:ffmpeg` | Audio conversion for spotDL |
 | `brew-cask:ghostty` | Terminal app, in `/Applications`. It updates itself; mise installs it one time |
 | `brew-cask:font-hack-nerd-font` | **Hack Nerd Font**, in `~/Library/Fonts`: nvim (devicons, lualine, bufferline), workmux (`nerdfont: true`) and the `ghostty` package (`Hack Nerd Font Mono`) need a Nerd Font |
 
